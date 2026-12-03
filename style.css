@@ -1,0 +1,993 @@
+
+/* ==================================
+   HIDDEN WONDERS OF BUSAN
+   MAIN STYLESHEET
+================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --green: #173c34;
+  --gold: #d9b875;
+  --cream: #f8f6f0;
+  --text: #28362f;
+  --muted: #69766f;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==================================
+   HEADER
+================================== */
+
+.header {
+  min-height: 76px;
+  padding: 12px 6%;
+  background: #102c27;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  color: white;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+#mainNav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-link {
+  background: transparent;
+  color: white;
+  border: 0;
+  padding: 11px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: #ffffff1a;
+  color: var(--gold);
+}
+
+.book-nav {
+  background: var(--gold);
+  color: #142d27;
+}
+
+.book-nav:hover {
+  background: #edce91;
+  color: #142d27;
+}
+
+.menu-toggle {
+  display: none;
+  color: white;
+  background: transparent;
+  border: 1px solid #ffffff70;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 20px;
+}
+
+/* ==================================
+   PAGE NAVIGATION
+================================== */
+
+.page {
+  display: none;
+  min-height: 70vh;
+}
+
+.page.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================================
+   HERO SECTION
+================================== */
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+  position: relative;
+  color: white;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 24, 20, .88),
+      rgba(5, 24, 20, .35)
+    ),
+    url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=90")
+    center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.eyebrow.dark {
+  color: #967b4e;
+}
+
+.hero h1,
+.page-title h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.1;
+  margin-bottom: 22px;
+}
+
+.hero h1 em,
+.page-title h1 em {
+  color: var(--gold);
+}
+
+.hero-text {
+  max-width: 570px;
+  margin-bottom: 20px;
+  color: #e5e9e5;
+}
+
+.hero-info {
+  font-size: 12px;
+  margin-bottom: 25px;
+  color: #eee5d3;
+}
+
+.hero-caption {
+  position: absolute;
+  right: 7%;
+  bottom: 25px;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 4px;
+  margin: 4px 8px 4px 0;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.gold {
+  background: var(--gold);
+  color: #172e28;
+}
+
+.gold:hover {
+  background: #edce91;
+}
+
+.outline {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+}
+
+.full {
+  width: 100%;
+}
+
+/* ==================================
+   STATS
+================================== */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: white;
+  padding: 28px 7%;
+}
+
+.stats div {
+  text-align: center;
+  border-right: 1px solid #e5e5df;
+}
+
+.stats div:last-child {
+  border: 0;
+}
+
+.stats strong {
+  display: block;
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 32px;
+}
+
+.stats span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ==================================
+   GENERAL SECTIONS
+================================== */
+
+.section {
+  padding: 75px 8%;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+  background: white;
+}
+
+.intro h2,
+.center h2 {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 43px;
+  line-height: 1.2;
+}
+
+.intro h2 em {
+  color: #967b4e;
+}
+
+.intro p {
+  color: var(--muted);
+}
+
+.text-btn {
+  margin-top: 15px;
+  background: transparent;
+  border: 0;
+  color: var(--green);
+  border-bottom: 1px solid var(--gold);
+  font-weight: bold;
+}
+
+.cream {
+  background: var(--cream);
+}
+
+.center {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.center h2 {
+  font-size: 38px;
+}
+
+/* ==================================
+   FEATURE GRID
+================================== */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.feature {
+  background: white;
+  border: 1px solid #e7e5dc;
+  padding: 27px;
+  border-radius: 7px;
+  transition: .25s;
+}
+
+.feature:hover,
+.destination-card:hover,
+.activity-grid article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px #00000012;
+}
+
+.feature span {
+  font-size: 30px;
+}
+
+.feature h3 {
+  color: var(--green);
+  margin: 12px 0 6px;
+}
+
+.feature p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ==================================
+   INNER PAGES
+================================== */
+
+.inner {
+  padding: 65px 7% 85px;
+}
+
+.page-title {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 45px;
+}
+
+.page-title h1 {
+  color: var(--green);
+  font-size: clamp(38px, 5vw, 58px);
+}
+
+.page-title h1 em {
+  color: #967b4e;
+}
+
+.page-title > p:last-child {
+  color: var(--muted);
+}
+
+/* ==================================
+   DESTINATIONS
+================================== */
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.destination-card {
+  background: white;
+  border-radius: 7px;
+  overflow: hidden;
+  transition: .25s;
+  box-shadow: 0 4px 16px #0000000c;
+}
+
+.destination-card img {
+  height: 220px;
+}
+
+.destination-card > div {
+  padding: 22px;
+}
+
+.destination-card small,
+.activity-grid small {
+  color: #967b4e;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.destination-card h2 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  color: var(--green);
+  margin: 8px 0;
+}
+
+.destination-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.destination-card a {
+  color: var(--green);
+  font-weight: bold;
+  font-size: 12px;
+}
+
+/* ==================================
+   DARK ITINERARY
+================================== */
+
+.dark-section {
+  background: #102c27;
+  color: white;
+}
+
+.dark-section .page-title h1 {
+  color: white;
+}
+
+.dark-section .page-title > p:last-child {
+  color: #c6d0ca;
+}
+
+.day-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.day-tab {
+  padding: 13px 20px;
+  border: 1px solid #ffffff60;
+  background: transparent;
+  color: white;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.day-tab.selected {
+  background: var(--gold);
+  color: #142d27;
+  border-color: var(--gold);
+}
+
+.itinerary-panel {
+  max-width: 850px;
+  margin: auto;
+  padding: 30px;
+  background: #ffffff0b;
+  border: 1px solid #ffffff25;
+  border-radius: 7px;
+}
+
+.itinerary-panel h2 {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  margin-bottom: 28px;
+  font-size: 26px;
+}
+
+.timeline {
+  margin-left: 80px;
+  border-left: 2px solid var(--gold);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 28px 25px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.timeline-item time {
+  position: absolute;
+  left: -100px;
+  width: 65px;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.timeline-item h3 {
+  font-size: 17px;
+}
+
+.timeline-item p {
+  color: #cbd4ce;
+  font-size: 13px;
+}
+
+.timeline-item small {
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.note {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.dark-section .note {
+  color: #cbd4ce;
+}
+
+/* ==================================
+   PACKAGE
+================================== */
+
+.package-layout {
+  display: grid;
+  grid-template-columns: 1.5fr .8fr;
+  gap: 25px;
+}
+
+.package-box {
+  background: var(--green);
+  color: white;
+  padding: 32px;
+  border-radius: 7px;
+  margin-bottom: 20px;
+}
+
+.package-box h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+.package-box h3 {
+  color: var(--gold);
+  margin: 15px 0;
+  font-size: 25px;
+}
+
+.package-box p:not(.eyebrow) {
+  margin-bottom: 15px;
+}
+
+.include-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.include-grid article {
+  background: white;
+  border: 1px solid #e6e5dd;
+  border-radius: 5px;
+  padding: 18px;
+}
+
+.include-grid b {
+  color: var(--green);
+}
+
+.include-grid p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.package-side {
+  background: white;
+  padding: 25px;
+  border-radius: 7px;
+  border: 1px solid #e6e5dd;
+  align-self: start;
+}
+
+.package-side h2 {
+  color: var(--green);
+  margin-bottom: 15px;
+}
+
+.package-side p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.package-side hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+  margin: 18px 0;
+}
+
+.package-side ul {
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.travel-times {
+  background: white;
+  padding: 25px;
+  margin-top: 30px;
+  border-radius: 7px;
+  border: 1px solid #e6e5dd;
+}
+
+.travel-times h2 {
+  color: var(--green);
+}
+
+.travel-times p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.travel-times div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e7e5df;
+  font-size: 13px;
+}
+
+.travel-times b {
+  color: var(--green);
+  white-space: nowrap;
+}
+
+/* ==================================
+   ACTIVITIES
+================================== */
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.activity-grid article {
+  background: white;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid #e6e5dd;
+  transition: .25s;
+}
+
+.activity-grid img {
+  height: 210px;
+}
+
+.activity-grid article div {
+  padding: 20px;
+}
+
+.activity-grid h2 {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin: 8px 0;
+}
+
+.activity-grid p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ==================================
+   MAP
+================================== */
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 25px;
+}
+
+.map-layout iframe {
+  width: 100%;
+  height: 430px;
+  border: 0;
+  border-radius: 7px;
+}
+
+.map-list {
+  background: white;
+  border: 1px solid #e6e5dd;
+  border-radius: 7px;
+  padding: 25px;
+}
+
+.map-list h2 {
+  color: var(--green);
+  margin-bottom: 15px;
+}
+
+.map-list a {
+  display: block;
+  padding: 13px 0;
+  border-bottom: 1px solid #e7e5df;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.map-list .route-link {
+  color: #967b4e;
+  margin-top: 12px;
+}
+
+/* ==================================
+   CONTACT AND BOOKING FORM
+================================== */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 25px;
+}
+
+.contact-card,
+.booking-form {
+  background: white;
+  padding: 30px;
+  border-radius: 7px;
+  border: 1px solid #e6e5dd;
+}
+
+.contact-card h2,
+.booking-form h2 {
+  color: var(--green);
+  margin-bottom: 15px;
+  font-family: Georgia, serif;
+  font-size: 26px;
+}
+
+.contact-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-card strong {
+  color: var(--green);
+}
+
+.booking-form label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d9ded7;
+  border-radius: 4px;
+  background: #fbfcfa;
+  color: var(--text);
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+  outline: 2px solid #9ab9a7;
+}
+
+.booking-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.booking-form button {
+  margin-top: 20px;
+  transition: .2s;
+}
+
+.booking-form button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#formHelp {
+  overflow-wrap: anywhere;
+}
+
+/* ==================================
+   FOOTER
+================================== */
+
+footer {
+  background: #102c27;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+footer h3 {
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+footer p {
+  color: #cbd4ce;
+  font-size: 12px;
+}
+
+/* ==================================
+   TABLET RESPONSIVE DESIGN
+================================== */
+
+@media (max-width: 900px) {
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  #mainNav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #mainNav.open {
+    display: flex;
+  }
+
+  .nav-link {
+    text-align: left;
+  }
+
+  .feature-grid,
+  .destination-grid,
+  .activity-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .intro,
+  .package-layout,
+  .map-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================================
+   MOBILE RESPONSIVE DESIGN
+================================== */
+
+@media (max-width: 560px) {
+  .hero {
+    min-height: 600px;
+    padding: 50px 7%;
+    background-position: center;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero-caption {
+    left: 7%;
+    right: auto;
+    font-size: 9px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 0;
+  }
+
+  .stats div:nth-child(2) {
+    border: 0;
+  }
+
+  .section,
+  .inner {
+    padding: 50px 6%;
+  }
+
+  .feature-grid,
+  .destination-grid,
+  .activity-grid,
+  .include-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .day-buttons {
+    flex-direction: column;
+  }
+
+  .itinerary-panel {
+    padding: 20px 12px;
+  }
+
+  .timeline {
+    margin-left: 65px;
+  }
+
+  .timeline-item time {
+    left: -85px;
+    width: 55px;
+    font-size: 12px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .travel-times div {
+    font-size: 11px;
+  }
+
+  .contact-card,
+  .booking-form {
+    padding: 20px;
+  }
+}
